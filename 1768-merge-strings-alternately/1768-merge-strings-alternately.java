@@ -1,21 +1,23 @@
 class Solution {
-public String mergeAlternately(String word1, String word2) {
-StringBuilder ans = new StringBuilder();
+    public String mergeAlternately(String word1, String word2) {
+        StringBuilder result = new StringBuilder();
 
-    int i = 0;
+        int i = 0;
+        int j = 0;
 
-    while (i < word1.length() || i < word2.length()) {
-        if (i < word1.length()) {
-            ans.append(word1.charAt(i));
+        while (i < word1.length() || j < word2.length()) {
+
+            if (i < word1.length()) {
+                result.append(word1.charAt(i));
+                i++;
+            }
+
+            if (j < word2.length()) {
+                result.append(word2.charAt(j));
+                j++;
+            }
         }
 
-        if (i < word2.length()) {
-            ans.append(word2.charAt(i));
-        }
-
-        i++;
+        return result.toString();
     }
-
-    return ans.toString();
-}
 }
