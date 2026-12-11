@@ -1,27 +1,19 @@
 class Solution {
     public String gcdOfStrings(String str1, String str2) {
-        String ans = "";
 
-        int n = Math.min(str1.length(), str2.length());
-
-        for (int i = 1; i <= n; i++) {
-            String x = str1.substring(0, i);
-
-            if (check(str1, x) && check(str2, x)) {
-                ans = x;
-            }
+        if (!(str1 + str2).equals(str2 + str1)) {
+            return "";
         }
 
-        return ans;
-    }
+        int a = str1.length();
+        int b = str2.length();
 
-    public boolean check(String str, String x) {
-        String temp = "";
-
-        while (temp.length() < str.length()) {
-            temp += x;
+        while (b != 0) {
+            int temp = b;
+            b = a % b;
+            a = temp;
         }
 
-        return temp.equals(str);
+        return str1.substring(0, a);
     }
 }
